@@ -3,6 +3,7 @@
 import { pathToFileURL } from 'node:url';
 import { writeFileSync } from 'node:fs';
 const REPO = process.argv[2];
+if (!REPO) { console.error('用法：node gen/gen.mjs <wuohome-decor-api 路徑>'); process.exit(2); }
 const res200 = (body, status = 200) => ({ ok: status < 300, status, text: async () => JSON.stringify(body), json: async () => body });
 
 // 全部是虛構案件、人名
